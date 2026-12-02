@@ -15,25 +15,30 @@ class Solution {
             union(u, v);
         }
 
-        Map<Integer, List<Integer>> mp = new HashMap<>();
+        Map<Integer, PriorityQueue<Character>> mp = new HashMap<>();
         for(int i = 0; i < n; i++) {
             int root = find(i);
-            mp.computeIfAbsent(root, k -> new ArrayList<>()).add(i);
+            mp.computeIfAbsent(root, k -> new PriorityQueue<>()).offer(s.charAt(i));
         }
-        char[] re = s.toCharArray();
-
-        for(List<Integer> indices : mp.values()) {
-            List<Character> chars = new ArrayList<>();
-            for(int id : indices) {
-                chars.add(s.charAt(id));
-            }
-            Collections.sort(chars);
-            Collections.sort(indices);
-            for(int i = 0; i < indices.size(); i++) {
-                re[indices.get(i)] = chars.get(i);
-            }
+        // char[] re = s.toCharArray();
+        StringBuilder re = new StringBuilder();
+        for(int i = 0; i < n; i++) {
+            int root = find(i);
+            re.append(mp.get(root).poll());
         }
-        return new String(re);
+        return re.toString();
+        // for(List<Integer>  indices : mp.values()) {
+        //     // List<Character> chars = new ArrayList<>();
+        //     for(int id : indices) {
+        //         chars.add(s.charAt(id));
+        //     }
+        //     Collections.sort(chars);
+        //     Collections.sort(indices);
+        //     for(int i = 0; i < indices.size(); i++) {
+        //         re[indices.get(i)] = chars.get(i);
+        //     }
+        // }
+        // return new String(re);
     }
     private int find(int x) {
         if(parent[x] != x) {
