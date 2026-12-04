@@ -1,11 +1,9 @@
 class Solution {
     public int firstMatchingIndex(String s) {
-        int i = 0;
-        int j = 0;
         int n = s.length();
-        while(i <= j) {
-            j = n - i - 1;
-            if(s.charAt(i) == s.charAt(j)) return i;
+        int i = 0;
+        while(i < n + 1 / 2) {
+            if(s.charAt(i) == s.charAt(n - i - 1)) return i;
             i++;
         }
         return -1;
