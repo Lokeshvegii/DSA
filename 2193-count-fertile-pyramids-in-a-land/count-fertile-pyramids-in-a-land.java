@@ -1,30 +1,39 @@
 class Solution {
-    public int countPyramids(int[][] grid) {
-        int m = grid.length;
-        int n = grid[0].length;
-        int count = 0; 
-        int[][] dp = new int[m][n];
-        for(int i = m - 1; i >= 0; i--) {
-            for(int j = 0; j < n; j++) {
-                if(grid[i][j] == 0) continue;
-                dp[i][j] = 1;
-                if(i + 1 < m  && j + 1 < n && j - 1 >= 0) {
-                    dp[i][j] = 1 + Math.min(dp[i + 1][j], Math.min(dp[i + 1][j - 1], dp[i + 1][j + 1]));
+   private int countInvertedPyramids(int[][] original) {
+        int rows = original.length;
+        int cols = original[0].length;
+
+        int[][] grid = new int[rows][];
+        for (int i = 0; i < rows; i++) {
+            grid[i] = original[i].clone();
+        }
+
+        int result = 0;
+
+        for (int i = 1; i < rows; i++) {
+            for (int j = 1; j < cols - 1; j++) {
+                // Can grid[i][j] be the apex of an inverted pyramid?
+                if (grid[i][j] == 1 && grid[i - 1][j] >= 1) {
+                    grid[i][j] = Math.min(grid[i - 1][j - 1], grid[i - 1][j + 1]) + 1;
+                    result += grid[i][j] - 1;
                 }
-                count += dp[i][j] - 1;
             }
         }
-        dp = new int[m][n];
-        for(int i = 0; i < m; i++) {
-            for(int j = 0; j < n; j++) {
-                if(grid[i][j] == 0) continue;
-                dp[i][j] = 1;
-                if(i - 1 >= 0 && j + 1 < n && j - 1 >= 0) {
-                    dp[i][j] = 1 + Math.min(dp[i - 1][j], Math.min(dp[i - 1][j - 1], dp[i - 1][j + 1]));
-                }
-                count += dp[i][j] - 1;
-                }
-            }
-        return count;
+
+        return result;
+    }
+
+    public int countPyramids(int[][] grid) {
+        int result = countInvertedPyramids(grid);
+
+        int rows = grid.length;
+        int[][] reversed = new int[rows][];
+        for (int i = 0; i < rows; i++) {
+            reversed[i] = grid[rows - 1 - i];
+        }
+
+        result += countInvertedPyramids(reversed);
+
+        return result;
     }
 }
